@@ -1,0 +1,337 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Site1.master.cs"
+    Inherits="TRAVEL_DESTINATION_GUIDE.Site1" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+
+<head runat="server">
+
+    <title>Travel Destination Guide of Gujarat</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+          rel="stylesheet" />
+
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+            background: #FAFAF7;
+            color: #16232E;
+        }
+
+        /* ================= HEADER ================= */
+        .header {
+            width: 100%;
+            min-height: 80px;
+            background: #142B4A;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 38px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+        }
+
+        /* ================= LOGO ================= */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            margin-left: -18px;
+        }
+
+        .logo-section img {
+            width: 72px;
+            height: 72px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid #D6AD60;
+            padding: 3px;
+            background-color: #FAFAF7;
+        }
+
+        /* ================= NAVIGATION ================= */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .nav-menu a:hover {
+            color: #D6AD60;
+        }
+
+        /* WELCOME USER BADGE */
+        .welcome-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(214, 173, 96, 0.16);
+            border: 1px solid rgba(214, 173, 96, 0.55);
+            color: #F8FAFC;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .welcome-badge .welcome-name {
+            color: #E8C177;
+            font-weight: 700;
+        }
+
+        /* LOGIN BUTTON */
+        .login-button {
+            padding: 10px 20px;
+            border-radius: 7px;
+            border: 1.5px solid #D6AD60;
+            color: white !important;
+            background: transparent;
+        }
+
+        .login-button:hover {
+            background: #D6AD60;
+            color: #142B4A !important;
+        }
+
+        /* SIGNUP BUTTON */
+        .signup-button {
+            padding: 10px 20px;
+            border-radius: 7px;
+            border: 1.5px solid #D6AD60;
+            background: #D6AD60;
+            color: #142B4A !important;
+        }
+
+        .signup-button:hover {
+            background: #e5be73;
+            border-color: #e5be73;
+            color: #142B4A !important;
+        }
+
+        /* BOOK BUS BUTTON */
+        .book-bus-btn {
+            padding: 9px 16px;
+            border-radius: 7px;
+            border: 1.5px solid #D6AD60;
+            background: #D6AD60;
+            color: #142B4A !important;
+            font-weight: 700 !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .book-bus-btn:hover {
+            background: #e5be73;
+            border-color: #e5be73;
+            color: #142B4A !important;
+        }
+
+        /* WISHLIST HEART BUTTON */
+        .wishlist-nav-btn {
+            padding: 8px 14px;
+            border-radius: 7px;
+            border: 1.5px solid rgba(214, 173, 96, 0.55);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .wishlist-nav-btn:hover {
+            border-color: #D6AD60;
+            background: rgba(214, 173, 96, 0.18);
+            color: #E8C177 !important;
+        }
+
+        .wishlist-heart-icon {
+            color: #F43F5E;
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        /* MY BOOKINGS BUTTON */
+        .bookings-nav-btn {
+            padding: 8px 14px;
+            border-radius: 7px;
+            border: 1.5px solid rgba(214, 173, 96, 0.55);
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bookings-nav-btn:hover {
+            border-color: #D6AD60;
+            background: rgba(214, 173, 96, 0.18);
+            color: #E8C177 !important;
+        }
+
+        .nav-badge {
+            background: #D6AD60;
+            color: #142B4A;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 999px;
+            line-height: 1.2;
+        }
+
+        /* LOGOUT BUTTON */
+        .logout-button {
+            padding: 8px 16px;
+            border-radius: 7px;
+            border: 1.5px solid #D6AD60;
+            background: transparent;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 13.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .logout-button:hover {
+            background: #D6AD60;
+            color: #142B4A;
+        }
+
+        /* ================= PAGE CONTENT ================= */
+        .main-content {
+            min-height: calc(100vh - 150px);
+            width: 100%;
+            padding: 0;
+            margin: 0;
+        }
+
+        /* ================= FOOTER ================= */
+        .footer {
+            width: 100%;
+            background: #142B4A;
+            color: white;
+            text-align: center;
+            padding: 22px 20px;
+            margin-top: 30px;
+        }
+
+        .footer-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            margin-bottom: 6px;
+            color: #D6AD60;
+        }
+
+        .footer-text {
+            font-size: 13px;
+            color: #DDE5EA;
+            margin: 6px 0;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 960px) {
+            .header {
+                padding: 16px 20px;
+                flex-direction: column;
+                gap: 14px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+        }
+    </style>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+</head>
+
+<body>
+
+<form id="form1" runat="server">
+
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+
+        <!-- LEFT SIDE LOGO -->
+        <div class="logo-section">
+            <a href="INDEX.aspx">
+                <img src="video/logo.png" alt="Travel Destination Guide Logo" />
+            </a>
+        </div>
+
+        <!-- RIGHT SIDE NAVIGATION -->
+        <nav class="nav-menu">
+            <!-- GUEST PANEL -->
+            <asp:Panel ID="pnlGuest" runat="server" CssClass="nav-menu">
+                <a href="INDEX.aspx?auth=open" class="login-button">Login</a>
+                <a href="INDEX.aspx?auth=open" class="signup-button">Signup</a>
+            </asp:Panel>
+
+            <!-- LOGGED-IN PANEL (Explore Places removed; Book Bus points to BusSearch.aspx) -->
+            <asp:Panel ID="pnlLoggedIn" runat="server" Visible="false" CssClass="nav-menu">
+                <span class="welcome-badge">
+                    Welcome, <asp:Label ID="lblWelcomeName" runat="server" CssClass="welcome-name" Text="Traveller"></asp:Label>
+                </span>
+                <a href="BusSearch.aspx" class="book-bus-btn">&#128652; Book Bus</a>
+                <a href="Wishlist.aspx" class="wishlist-nav-btn">
+                    <span class="wishlist-heart-icon">&#9829;</span> Wishlist
+                    <asp:Label ID="lblWishlistCount" runat="server" CssClass="nav-badge" Visible="false"></asp:Label>
+                </a>
+                <a href="MyBookings.aspx" class="bookings-nav-btn">
+                    My Bookings
+                    <asp:Label ID="lblBookingCount" runat="server" CssClass="nav-badge" Visible="false"></asp:Label>
+                </a>
+                <asp:Button ID="btnLogout" runat="server" Text="Logout" CssClass="logout-button" OnClick="btnLogout_Click" CausesValidation="false" />
+            </asp:Panel>
+        </nav>
+
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="main-content">
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+        </asp:ContentPlaceHolder>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+        <div class="footer-title">
+            Travel Destination Guide of Gujarat
+        </div>
+
+        <p class="footer-text">
+            Explore Gujarat &bull; Discover Amazing Places &bull; Book Your Journey
+        </p>
+
+        <p class="footer-text">
+            &copy; 2026 Travel Destination Guide. All Rights Reserved.
+        </p>
+    </footer>
+
+</form>
+
+</body>
+</html>
